@@ -1,0 +1,1179 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Aditya Electro Care - Best Electrician in Saharsa</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary: #00b4d8;
+            --primary-dark: #0077b6;
+            --accent: #ffd166;
+            --dark: #0f172a;
+            --dark-card: #1e293b;
+            --light: #f8fafc;
+            --gray: #64748b;
+            --whatsapp: #25d366;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Poppins', sans-serif;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        html, body {
+            background-color: #050b14;
+            color: var(--light);
+            width: 100%;
+            height: 100%;
+            overflow-x: hidden;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            touch-action: pan-y;
+        }
+
+        .mobile-container {
+            width: 100%;
+            max-width: 480px;
+            height: 100vh;
+            background-color: var(--dark);
+            position: relative;
+            overflow-y: auto;
+            overflow-x: hidden;
+            box-shadow: 0 0 30px rgba(0, 0, 0, 0.8);
+            padding-bottom: 40px;
+            scrollbar-width: none;
+        }
+
+        .mobile-container::-webkit-scrollbar {
+            display: none;
+        }
+
+        @keyframes bounceSlow {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-6px); }
+        }
+
+        @keyframes pulseGlow {
+            0% { transform: scale(1); filter: drop-shadow(0 0 2px rgba(255, 209, 102, 0.4)); }
+            50% { transform: scale(1.05); filter: drop-shadow(0 0 10px rgba(255, 209, 102, 0.8)); }
+            100% { transform: scale(1); filter: drop-shadow(0 0 2px rgba(255, 209, 102, 0.4)); }
+        }
+
+        @keyframes bulbFlash {
+            0%, 100% { 
+                color: var(--accent); 
+                text-shadow: 0 0 5px rgba(255, 209, 102, 0.6), 0 0 15px rgba(255, 209, 102, 0.4); 
+            }
+            50% { 
+                color: #ffffff; 
+                text-shadow: 0 0 12px #fff, 0 0 25px var(--accent), 0 0 35px #00ffff; 
+            }
+        }
+
+        @keyframes realElectricSpark {
+            0% { 
+                color: var(--accent); 
+                text-shadow: 0 0 2px #fff, 0 0 5px var(--accent), 0 0 10px #ffcc00; 
+                transform: scale(1) rotate(0deg); 
+            }
+            15% { 
+                color: #ffffff; 
+                text-shadow: 0 0 5px #fff, 0 0 15px #00ffff, 0 0 25px #00b4d8; 
+                transform: scale(1.2) rotate(-5deg); 
+            }
+            20% { 
+                color: var(--accent); 
+                text-shadow: 0 0 2px #fff, 0 0 5px var(--accent); 
+                transform: scale(0.9) rotate(5deg); 
+            }
+            35% { 
+                color: #ffffff; 
+                text-shadow: 0 0 8px #fff, 0 0 20px #ff3333, 0 0 30px #ff0000; 
+                transform: scale(1.25) rotate(3deg); 
+            }
+            40% { 
+                color: var(--accent); 
+                text-shadow: 0 0 2px #fff; 
+                transform: scale(1) rotate(0deg); 
+            }
+            70% { 
+                color: #ffffff; 
+                text-shadow: 0 0 10px #fff, 0 0 20px #00ffff; 
+                transform: scale(1.15) rotate(-3deg); 
+            }
+            100% { 
+                color: var(--accent); 
+                text-shadow: 0 0 2px #fff, 0 0 5px var(--accent); 
+                transform: scale(1) rotate(0deg); 
+            }
+        }
+
+        @keyframes shimmerText {
+            0% { background-position: -200% 0; }
+            100% { background-position: 200% 0; }
+        }
+
+        .header {
+            background: linear-gradient(135deg, #00b4d8 0%, #03045e 100%);
+            padding: 28px 16px 20px 16px;
+            border-bottom-left-radius: 25px;
+            border-bottom-right-radius: 25px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .header::after {
+            content: '';
+            position: absolute;
+            top: -40px;
+            right: -40px;
+            width: 120px;
+            height: 120px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 50%;
+        }
+
+        .brand-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 12px;
+        }
+
+        .logo-title {
+            font-size: 19px;
+            font-weight: 700;
+            color: #fff;
+            letter-spacing: 0.3px;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .logo-title i {
+            color: var(--accent);
+            animation: realElectricSpark 0.8s infinite steps(1, start);
+        }
+
+        .location-badge {
+            background: rgba(0, 0, 0, 0.25);
+            padding: 5px 10px;
+            border-radius: 20px;
+            font-size: 10px;
+            display: flex;
+            align-items: center;
+            gap: 4px;
+            backdrop-filter: blur(5px);
+            animation: pulseGlow 3s infinite ease-in-out;
+        }
+
+        .hero-banner {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            border-radius: 14px;
+            padding: 12px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border: 1px solid rgba(255, 255, 255, 0.15);
+        }
+
+        .hero-text h1 {
+            font-size: 15px;
+            font-weight: 700;
+            margin-bottom: 3px;
+            background: linear-gradient(90deg, #ffd166, #fff, #ffd166);
+            background-size: 200% auto;
+            color: transparent;
+            -webkit-background-clip: text;
+            animation: shimmerText 3s linear infinite;
+        }
+
+        .hero-text p {
+            font-size: 10px;
+            opacity: 0.9;
+            line-height: 1.2;
+        }
+
+        .hero-img {
+            width: 60px;
+            height: 60px;
+            background: var(--accent);
+            border-radius: 10px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            color: var(--dark);
+            font-size: 28px;
+            box-shadow: 0 6px 12px rgba(0,0,0,0.2);
+            flex-shrink: 0;
+            animation: bounceSlow 1.5s infinite ease-in-out;
+        }
+
+        .featured-image-section {
+            padding: 16px 16px 0 16px;
+        }
+
+        .ratio-16-9-box {
+            width: 100%;
+            aspect-ratio: 16 / 9;
+            background: var(--dark-card);
+            border-radius: 14px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            overflow: hidden;
+            position: relative;
+            box-shadow: 0 6px 15px rgba(0,0,0,0.3);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .ratio-16-9-box img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+        }
+
+        .section-title {
+            font-size: 15px;
+            font-weight: 600;
+            margin: 20px 16px 10px 16px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            color: #fff;
+        }
+
+        .section-title span {
+            font-size: 10px;
+            color: var(--primary);
+            font-weight: 400;
+        }
+
+        .section-title span i {
+            animation: bounceSlow 1s infinite alternate;
+            display: inline-block;
+        }
+
+        .slider-container {
+            display: flex;
+            overflow-x: auto;
+            gap: 10px;
+            padding: 0 16px 8px 16px;
+            scroll-snap-type: x mandatory;
+            scrollbar-width: none;
+        }
+
+        .slider-container::-webkit-scrollbar {
+            display: none;
+        }
+
+        .service-card {
+            min-width: 115px;
+            max-width: 115px;
+            background: var(--dark-card);
+            border-radius: 14px;
+            padding: 14px 10px;
+            text-align: center;
+            flex-shrink: 0;
+            scroll-snap-align: start;
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            text-decoration: none;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+
+        .service-icon {
+            width: 40px;
+            height: 40px;
+            background: rgba(0, 180, 216, 0.15);
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            margin: 0 auto 8px auto;
+            color: var(--primary);
+            font-size: 18px;
+        }
+
+        .service-name {
+            font-size: 11px;
+            font-weight: 500;
+            color: var(--light);
+            line-height: 1.2;
+        }
+
+        .gallery-container {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 10px;
+            padding: 0 16px;
+        }
+
+        .gallery-block {
+            background: var(--dark-card);
+            border-radius: 14px;
+            padding: 14px;
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            align-items: center;
+            text-align: center;
+            gap: 10px;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.2);
+        }
+
+        .gallery-block i {
+            font-size: 24px;
+            color: var(--primary);
+            background: rgba(0, 180, 216, 0.1);
+            width: 48px;
+            height: 48px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 50%;
+            animation: bounceSlow 2s infinite ease-in-out;
+        }
+
+        .gallery-block h4 {
+            font-size: 11px;
+            font-weight: 600;
+            color: #fff;
+            line-height: 1.2;
+        }
+
+        .click-now-btn {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
+            color: white;
+            border: none;
+            padding: 5px 12px;
+            border-radius: 20px;
+            font-size: 10px;
+            font-weight: 600;
+            cursor: pointer;
+            box-shadow: 0 2px 6px rgba(0, 180, 216, 0.3);
+            width: 100%;
+            animation: pulseGlow 2s infinite;
+        }
+
+        .facilities-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 10px;
+            padding: 0 16px;
+        }
+
+        .facility-box {
+            background: var(--dark-card);
+            padding: 12px;
+            border-radius: 12px;
+            border: 1px solid rgba(255, 255, 255, 0.06);
+            display: flex;
+            flex-direction: column;
+            justify-content: flex-start;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+        }
+
+        .facility-box i {
+            font-size: 18px;
+            margin-bottom: 6px;
+            animation: bulbFlash 1.5s infinite ease-in-out;
+            display: inline-block;
+        }
+
+        .facility-box h4 {
+            font-size: 11px;
+            font-weight: 600;
+            color: #fff;
+            margin-bottom: 2px;
+            line-height: 1.2;
+        }
+
+        .facility-box p {
+            font-size: 9.5px;
+            color: var(--gray);
+            line-height: 1.2;
+        }
+
+        .modal-overlay {
+            display: none;
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(15, 23, 42, 0.95);
+            z-index: 1000;
+            justify-content: center;
+            align-items: center;
+            padding: 16px;
+            backdrop-filter: blur(5px);
+        }
+
+        .modal-content {
+            background: var(--dark-card);
+            width: 100%;
+            max-height: 80vh;
+            border-radius: 16px;
+            border: 1px solid rgba(255, 255, 255, 0.15);
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.5);
+        }
+
+        .modal-header {
+            padding: 12px 16px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+        }
+
+        .modal-header h3 {
+            font-size: 13px;
+            color: var(--accent);
+        }
+
+        .close-modal {
+            background: rgba(255, 255, 255, 0.1);
+            border: none;
+            color: #fff;
+            font-size: 16px;
+            cursor: pointer;
+            width: 26px;
+            height: 26px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 50%;
+        }
+
+        .modal-body {
+            padding: 12px;
+            overflow-y: auto;
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 8px;
+        }
+
+        .modal-square-box {
+            width: 100%;
+            aspect-ratio: 1 / 1;
+            background: #0b1120;
+            border-radius: 10px;
+            overflow: hidden;
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            cursor: pointer;
+        }
+
+        .modal-square-box img {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+            display: block;
+        }
+
+        .single-viewer-overlay {
+            display: none;
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.98);
+            z-index: 2000;
+            justify-content: center;
+            align-items: center;
+            padding: 16px;
+        }
+
+        .single-viewer-overlay img {
+            max-width: 100%;
+            max-height: 85vh;
+            object-fit: contain;
+            border-radius: 6px;
+        }
+
+        .close-single-viewer {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            background: rgba(255, 255, 255, 0.2);
+            border: none;
+            color: white;
+            font-size: 20px;
+            width: 35px;
+            height: 35px;
+            border-radius: 50%;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 10px;
+            padding: 0 16px;
+        }
+
+        .feature-box {
+            background: var(--dark-card);
+            padding: 12px;
+            border-radius: 12px;
+            border: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        .feature-box i {
+            color: var(--accent);
+            font-size: 16px;
+            margin-bottom: 6px;
+            animation: bounceSlow 2s infinite ease-in-out;
+        }
+
+        .feature-box h4 {
+            font-size: 11px;
+            font-weight: 600;
+            margin-bottom: 2px;
+        }
+
+        .feature-box p {
+            font-size: 9.5px;
+            color: var(--gray);
+            line-height: 1.2;
+        }
+
+        .areas-container {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 6px;
+            padding: 0 16px;
+        }
+
+        .area-tag {
+            background: var(--dark-card);
+            padding: 6px 12px;
+            border-radius: 20px;
+            font-size: 10.5px;
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            display: flex;
+            align-items: center;
+            gap: 5px;
+            color: #cbd5e1;
+        }
+
+        .area-tag i {
+            color: var(--primary);
+            font-size: 9px;
+        }
+
+        .review-card {
+            min-width: 220px;
+            max-width: 220px;
+            background: var(--dark-card);
+            border-radius: 14px;
+            padding: 14px;
+            flex-shrink: 0;
+            scroll-snap-align: start;
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+
+        .review-header {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            margin-bottom: 6px;
+        }
+
+        .review-avatar {
+            width: 28px;
+            height: 28px;
+            background: var(--primary-dark);
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-weight: 600;
+            font-size: 11px;
+        }
+
+        .review-info h5 {
+            font-size: 11px;
+            font-weight: 600;
+        }
+
+        .stars {
+            color: var(--accent);
+            font-size: 9px;
+        }
+
+        .review-card p {
+            font-size: 10px;
+            color: #cbd5e1;
+            font-style: italic;
+            line-height: 1.3;
+        }
+
+        .booking-section {
+            background: linear-gradient(180deg, #1e293b 0%, #0f172a 100%);
+            margin: 16px;
+            padding: 16px;
+            border-radius: 16px;
+            border: 1px solid rgba(0, 180, 216, 0.3);
+            box-shadow: 0 8px 20px rgba(0,0,0,0.3);
+        }
+
+        .form-group {
+            margin-bottom: 10px;
+        }
+
+        .form-group label {
+            display: block;
+            font-size: 10.5px;
+            font-weight: 500;
+            margin-bottom: 4px;
+            color: #94a3b8;
+        }
+
+        .form-control {
+            width: 100%;
+            background: #0f172a;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            padding: 9px 10px;
+            border-radius: 8px;
+            color: #fff;
+            font-size: 11px;
+            outline: none;
+        }
+
+        .booking-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 8px;
+        }
+
+        .book-btn {
+            width: 100%;
+            background: linear-gradient(135deg, #25d366 0%, #128c7e 100%);
+            color: white;
+            border: none;
+            padding: 11px;
+            border-radius: 10px;
+            font-weight: 600;
+            font-size: 12px;
+            cursor: pointer;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 6px;
+            box-shadow: 0 4px 10px rgba(37, 211, 102, 0.3);
+            margin-top: 4px;
+            animation: pulseGlow 2.5s infinite;
+        }
+
+        .contacts-box {
+            margin: 0 16px;
+            background: var(--dark-card);
+            border-radius: 14px;
+            padding: 14px;
+            border: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        .contact-item {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 7px 0;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+            font-size: 11px;
+            color: #cbd5e1;
+            text-decoration: none;
+        }
+
+        .contact-item:last-child {
+            border-bottom: none;
+        }
+
+        .contact-item i {
+            width: 26px;
+            height: 26px;
+            background: rgba(0, 180, 216, 0.1);
+            color: var(--primary);
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 11px;
+            flex-shrink: 0;
+        }
+
+        .quote-footer {
+            text-align: center;
+            padding: 20px 16px;
+            font-size: 11px;
+            color: var(--accent);
+            font-weight: 600;
+            letter-spacing: 0.5px;
+            border-top: 1px solid rgba(255, 255, 255, 0.05);
+            margin-top: 16px;
+            background: rgba(0,0,0,0.2);
+            animation: pulseGlow 4s infinite;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="mobile-container">
+        
+        <header class="header">
+            <div class="brand-top">
+                <div class="logo-title">
+                    <i class="fa-solid fa-bolt-lightning"></i> Aditya Electro Care
+                </div>
+                <div class="location-badge">
+                    <i class="fa-solid fa-location-dot" style="color: var(--accent);"></i> Saharsa
+                </div>
+            </div>
+            
+            <div class="hero-banner">
+                <div class="hero-text">
+                    <h1>Best Electrician in Saharsa</h1>
+                    <p>Instant Expert Electrician Services at your doorstep safely & affordably.</p>
+                </div>
+                <div class="hero-img">
+                    <i class="fa-solid fa-plug-circle-bolt"></i>
+                </div>
+            </div>
+        </header>
+
+        <div class="featured-image-section">
+            <div class="ratio-16-9-box">
+                <img src="https://plain-apac-prod-public.komododecks.com/202608/25/GpWpWmYuhpmeb8fWDPf3/image.jpg" alt="Aditya Electro Care Banner">
+            </div>
+        </div>
+
+        <div class="section-title">
+            Our Services <span>(Slide karo) <i class="fa-solid fa-arrow-right"></i></span>
+        </div>
+        <div class="slider-container">
+            <a href="https://wa.me/919110912085?text=Hello%20Aditya%20Electro%20Care,%20mujhe%20Electrical%20repair%20service%20chahiye." class="service-card" target="_blank">
+                <div class="service-icon"><i class="fa-solid fa-screwdriver-wrench"></i></div>
+                <div class="service-name">Electrical Repair</div>
+            </a>
+            <a href="https://wa.me/919110912085?text=Hello%20Aditya%20Electro%20Care,%20mujhe%20Socket%20and%20switch%20installation%20service%20chahiye." class="service-card" target="_blank">
+                <div class="service-icon"><i class="fa-solid fa-toggle-on"></i></div>
+                <div class="service-name">Socket & Switch</div>
+            </a>
+            <a href="https://wa.me/919110912085?text=Hello%20Aditya%20Electro%20Care,%20mujhe%20Fan%20installation%20service%20chahiye." class="service-card" target="_blank">
+                <div class="service-icon"><i class="fa-solid fa-fan"></i></div>
+                <div class="service-name">Fan Installation</div>
+            </a>
+            <a href="https://wa.me/919110912085?text=Hello%20Aditya%20Electro%20Care,%20mujhe%20Geyser%20installation%20service%20chahiye." class="service-card" target="_blank">
+                <div class="service-icon"><i class="fa-solid fa-water"></i></div>
+                <div class="service-name">Geyser Installation</div>
+            </a>
+            <a href="https://wa.me/919110912085?text=Hello%20Aditya%20Electro%20Care,%20mujhe%20DTH%20installation%20service%20chahiye." class="service-card" target="_blank">
+                <div class="service-icon"><i class="fa-solid fa-satellite-dish"></i></div>
+                <div class="service-name">DTH Installation</div>
+            </a>
+            <a href="https://wa.me/919110912085?text=Hello%20Aditya%20Electro%20Care,%20mujhe%20TV%20installation%20service%20chahiye." class="service-card" target="_blank">
+                <div class="service-icon"><i class="fa-solid fa-tv"></i></div>
+                <div class="service-name">TV Installation</div>
+            </a>
+            <a href="https://wa.me/919110912085?text=Hello%20Aditya%20Electro%20Care,%20mujhe%20Plumbing%20service%20chahiye." class="service-card" target="_blank">
+                <div class="service-icon"><i class="fa-solid fa-faucet-drip"></i></div>
+                <div class="service-name">Plumbing Services</div>
+            </a>
+            <a href="https://wa.me/919110912085?text=Hello%20Aditya%20Electro%20Care,%20mujhe%20Ceiling%20fan%20services%20chahiye." class="service-card" target="_blank">
+                <div class="service-icon"><i class="fa-solid fa-wind"></i></div>
+                <div class="service-name">Ceiling Fan</div>
+            </a>
+            <a href="https://wa.me/919110912085?text=Hello%20Aditya%20Electro%20Care,%20mujhe%20Cooler%20service%20chahiye." class="service-card" target="_blank">
+                <div class="service-icon"><i class="fa-solid fa-snowflake"></i></div>
+                <div class="service-name">Cooler Service</div>
+            </a>
+            <a href="https://wa.me/919110912085?text=Hello%20Aditya%20Electro%20Care,%20mujhe%20Heater%20services%20chahiye." class="service-card" target="_blank">
+                <div class="service-icon"><i class="fa-solid fa-fire-flame-curved"></i></div>
+                <div class="service-name">Heater Services</div>
+            </a>
+            <a href="https://wa.me/919110912085?text=Hello%20Aditya%20Electro%20Care,%20mujhe%20Full%20electrical%20wiring%20service%20chahiye." class="service-card" target="_blank">
+                <div class="service-icon"><i class="fa-solid fa-network-wired"></i></div>
+                <div class="service-name">Full Wiring</div>
+            </a>
+        </div>
+
+        <div class="section-title">Our Work Gallery</div>
+        <div class="gallery-container">
+            <div class="gallery-block">
+                <i class="fa-solid fa-satellite-dish"></i>
+                <h4>DTH Gallery</h4>
+                <button class="click-now-btn" onclick="openGallery('dth')">Click Now</button>
+            </div>
+            <div class="gallery-block">
+                <i class="fa-solid fa-network-wired"></i>
+                <h4>Wiring Gallery</h4>
+                <button class="click-now-btn" onclick="openGallery('wiring')">Click Now</button>
+            </div>
+            <div class="gallery-block">
+                <i class="fa-solid fa-images"></i>
+                <h4>Other Gallery</h4>
+                <button class="click-now-btn" onclick="openGallery('other')">Click Now</button>
+            </div>
+            <div class="gallery-block">
+                <i class="fa-solid fa-screwdriver-wrench"></i>
+                <h4>Regular Gallery</h4>
+                <button class="click-now-btn" onclick="openGallery('regular')">Click Now</button>
+            </div>
+        </div>
+
+        <div class="section-title" style="margin-top: 25px;">Our Facilities</div>
+        <div class="facilities-grid">
+            <div class="facility-box">
+                <i class="fa-solid fa-bolt"></i>
+                <h4>1. Instant Service</h4>
+                <p>Turant home visit aur fast problem solving.</p>
+            </div>
+            <div class="facility-box">
+                <i class="fa-solid fa-handshake"></i>
+                <h4>2. Negotiable Service</h4>
+                <p>Best aur aapas ki samajh wali pricing.</p>
+            </div>
+            <div class="facility-box">
+                <i class="fa-solid fa-headset"></i>
+                <h4>3. 24 x 7 Support</h4>
+                <p>Kaam ke baad bhi poori sahayata.</p>
+            </div>
+            <div class="facility-box">
+                <i class="fa-solid fa-tags"></i>
+                <h4>4. Least Charges</h4>
+                <p>Sabse kam aur kifayati charges.</p>
+            </div>
+            <div class="facility-box">
+                <i class="fa-solid fa-clock"></i>
+                <h4>5. Always Available</h4>
+                <p>Hamesha aapki seva ke liye taiyar.</p>
+            </div>
+            <div class="facility-box">
+                <i class="fa-solid fa-shield-check"></i>
+                <h4>6. Service Warranty</h4>
+                <p>Bharosemand aur tikau kaam ki guarantee.</p>
+            </div>
+            <div class="facility-box">
+                <i class="fa-solid fa-house-chimney-user"></i>
+                <h4>7. Home Visit Service</h4>
+                <p>Ghar baithe expert electrician ki suvidha.</p>
+            </div>
+            <div class="facility-box">
+                <i class="fa-solid fa-face-smile"></i>
+                <h4>8. Good Behavior</h4>
+                <p>Vinamr aur professional vyavahar.</p>
+            </div>
+            <div class="facility-box">
+                <i class="fa-solid fa-toolbox"></i>
+                <h4>9. Good Tools</h4>
+                <p>Aunirdayak aur aadhunik tools ka prayog.</p>
+            </div>
+            <div class="facility-box">
+                <i class="fa-brands fa-whatsapp"></i>
+                <h4>10. WhatsApp Booking</h4>
+                <p>Ek click par asani se instant booking.</p>
+            </div>
+        </div>
+
+        <div class="modal-overlay" id="galleryModal">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h3 id="modalTitle">Gallery Photos</h3>
+                    <button class="close-modal" onclick="closeGallery()">&times;</button>
+                </div>
+                <div class="modal-body" id="modalBody"></div>
+            </div>
+        </div>
+
+        <div class="single-viewer-overlay" id="singleViewer">
+            <button class="close-single-viewer" onclick="closeSingleViewer()">&times;</button>
+            <img id="singleViewerImg" src="" alt="Fullscreen Preview">
+        </div>
+
+        <div class="section-title" style="margin-top: 25px;">Hamein Hi Kyu Choose Karein?</div>
+        <div class="features-grid">
+            <div class="feature-box">
+                <i class="fa-solid fa-bolt"></i>
+                <h4>Instant Service</h4>
+                <p>Call par turant home visit aur fast problem solving.</p>
+            </div>
+            <div class="feature-box">
+                <i class="fa-solid fa-shield-halved"></i>
+                <h4>Verified Experts</h4>
+                <p>Experienced aur professional electricians ki team.</p>
+            </div>
+            <div class="feature-box">
+                <i class="fa-solid fa-indian-rupee-sign"></i>
+                <h4>Affordable Rates</h4>
+                <p>Sabse sasta aur transparent pricing bina hidden charge ke.</p>
+            </div>
+            <div class="feature-box">
+                <i class="fa-solid fa-thumbs-up"></i>
+                <h4>100% Trusted</h4>
+                <p>Saharsa ke hazaaron khush customers ka bharosa.</p>
+            </div>
+        </div>
+
+        <div class="section-title">Service Areas</div>
+        <div class="areas-container">
+            <div class="area-tag"><i class="fa-solid fa-location-dot"></i> Saharsa</div>
+            <div class="area-tag"><i class="fa-solid fa-location-dot"></i> Simri Bakhtiyarpur</div>
+            <div class="area-tag"><i class="fa-solid fa-location-dot"></i> Salkhua</div>
+            <div class="area-tag"><i class="fa-solid fa-location-dot"></i> Sonbarsa</div>
+            <div class="area-tag"><i class="fa-solid fa-location-dot"></i> Nearby Villages</div>
+        </div>
+
+        <div class="section-title">Customer Reviews <span>(10 Reviews)</span></div>
+        <div class="slider-container">
+            <div class="review-card">
+                <div>
+                    <div class="review-header">
+                        <div class="review-avatar">AS</div>
+                        <div class="review-info">
+                            <h5>Aman Sharma</h5>
+                            <div class="stars"><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i></div>
+                        </div>
+                    </div>
+                    <p>"Bhai mast service hai! Mere ghar ka wiring problem turant theek kar diya."</p>
+                </div>
+            </div>
+            <div class="review-card">
+                <div>
+                    <div class="review-header">
+                        <div class="review-avatar">RS</div>
+                        <div class="review-info">
+                            <h5>Raman Sharma</h5>
+                            <div class="stars"><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i></div>
+                        </div>
+                    </div>
+                    <p>"Fan installation karwaya tha, time par aaye aur ekdum professional kaam kiya."</p>
+                </div>
+            </div>
+            <div class="review-card">
+                <div>
+                    <div class="review-header">
+                        <div class="review-avatar">MK</div>
+                        <div class="review-info">
+                            <h5>Mukesh Kumar</h5>
+                            <div class="stars"><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star-half-stroke"></i></div>
+                        </div>
+                    </div>
+                    <p>"Saharsa me inke jaisa fast service kisi ka nahi hai. Emergency me turant aaye."</p>
+                </div>
+            </div>
+            <div class="review-card">
+                <div>
+                    <div class="review-header">
+                        <div class="review-avatar">SK</div>
+                        <div class="review-info">
+                            <h5>Suresh Kant</h5>
+                            <div class="stars"><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i></div>
+                        </div>
+                    </div>
+                    <p>"Switch board aur cooler ki wiring karwayi thi. Bohot hi badhiya kaam kiya."</p>
+                </div>
+            </div>
+            <div class="review-card">
+                <div>
+                    <div class="review-header">
+                        <div class="review-avatar">AK</div>
+                        <div class="review-info">
+                            <h5>Alok Kumar</h5>
+                            <div class="stars"><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i></div>
+                        </div>
+                    </div>
+                    <p>"Plumbing aur electrical dono ka kaam ek sath ho gaya. Best service in Saharsa!"</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="booking-section">
+            <div class="section-title" style="margin: 0 0 12px 0;">Book Appointment</div>
+            <form id="bookingForm" onsubmit="sendBooking(event)">
+                <div class="booking-row">
+                    <div class="form-group">
+                        <label>Month Select Karein</label>
+                        <select class="form-control" id="bookMonth" required>
+                            <option value="January">January</option>
+                            <option value="February">February</option>
+                            <option value="March">March</option>
+                            <option value="April">April</option>
+                            <option value="May">May</option>
+                            <option value="June">June</option>
+                            <option value="July">July</option>
+                            <option value="August">August</option>
+                            <option value="September">September</option>
+                            <option value="October">October</option>
+                            <option value="November">November</option>
+                            <option value="December">December</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>Date (1-30)</label>
+                        <select class="form-control" id="bookDate" required>
+                            <script>
+                                for(let i=1; i<=30; i++) {
+                                    document.write(`<option value="${i}">${i}</option>`);
+                                }
+                            </script>
+                        </select>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label>Kya kaam karwana hai? (Note)</label>
+                    <textarea class="form-control" id="bookNote" rows="2" placeholder="Jaise: Fan lagwana hai..." required></textarea>
+                </div>
+                <button type="submit" class="book-btn">
+                    <i class="fa-brands fa-whatsapp" style="font-size: 15px;"></i> Book Now on WhatsApp
+                </button>
+            </form>
+        </div>
+
+        <div class="section-title">Contact Us</div>
+        <div class="contacts-box">
+            <a href="tel:9110912085" class="contact-item">
+                <i class="fa-solid fa-phone"></i>
+                <span>+91 91109 12085</span>
+            </a>
+            <a href="https://wa.me/919110912085?text=Hello%20Aditya%20Electro%20Care" class="contact-item" target="_blank">
+                <i class="fa-brands fa-whatsapp"></i>
+                <span>WhatsApp: 9110912085</span>
+            </a>
+            <a href="mailto:aditya7764886560@gmail.com" class="contact-item">
+                <i class="fa-solid fa-envelope"></i>
+                <span>aditya7764886560@gmail.com</span>
+            </a>
+            <div class="contact-item" style="border: none;">
+                <i class="fa-solid fa-location-dot"></i>
+                <span>Saharsa, Bihar, India</span>
+            </div>
+        </div>
+
+        <div class="quote-footer">
+            "Your service our responsibility"
+        </div>
+
+    </div>
+
+    <script>
+        const galleries = {
+            dth: {
+                title: "DTH Installation Gallery",
+                images: [
+                    "https://plain-apac-prod-public.komododecks.com/202608/25/XQoNTBou4YG6qnmX8t8B/image.jpg",
+                    "https://plain-apac-prod-public.komododecks.com/202608/25/AAGH1R5vGrZUwTUKKOiy/image.jpg",
+                    "https://plain-apac-prod-public.komododecks.com/202608/25/08fnmi3NCngA3nrQ87g5/image.jpg",
+                    "https://plain-apac-prod-public.komododecks.com/202608/25/JOupvg6NrGYHI0gufl9d/image.jpg",
+                    "https://plain-apac-prod-public.komododecks.com/202608/25/Uw2mYsdeeSgM9qK2fHsp/image.jpg"
+                ]
+            },
+            wiring: {
+                title: "Wiring Installation Gallery",
+                images: [
+                    "https://plain-apac-prod-public.komododecks.com/202608/25/a68x1DieOJoGVBjQm6eX/image.jpg",
+                    "https://plain-apac-prod-public.komododecks.com/202608/25/Nlc1DK0wEuzI8RKmvn4u/image.jpg",
+                    "https://plain-apac-prod-public.komododecks.com/202608/25/4rtVYR6B2tyPFzBFC9Zn/image.jpg",
+                    "https://plain-apac-prod-public.komododecks.com/202608/25/UNBW6DEiFXADv5xRaONR/image.jpg",
+                    "https://plain-apac-prod-public.komododecks.com/202608/25/GDJ1nFZWbqeyf2FyvStp/image.jpg"
+                ]
+            },
+            other: {
+                title: "Other Work Gallery",
+                images: [
+                    "https://plain-apac-prod-public.komododecks.com/202608/25/tlhdFTpLFXX3WjSkOxtU/image.jpg",
+                    "https://plain-apac-prod-public.komododecks.com/202608/25/bUGzN9ESCXqtiCYanLDS/image.jpg",
+                    "https://plain-apac-prod-public.komododecks.com/202608/25/bHqubpSoDGygX9SwUTls/image.jpg",
+                    "https://plain-apac-prod-public.komododecks.com/202608/25/lFUPPZL5ibY2GRP30P2z/image.jpg",
+                    "https://plain-apac-prod-public.komododecks.com/202608/25/PRuK88yDKHTJ3GQQInfL/image.jpg"
+                ]
+            },
+            regular: {
+                title: "Regular Work Gallery",
+                images: [
+                    "https://plain-apac-prod-public.komododecks.com/202608/25/9PNorLMbgqnXO6g4H5Up/image.jpg",
+                    "https://plain-apac-prod-public.komododecks.com/202608/25/pxLeO97HjdtTK86dF6cG/image.jpg"
+                ]
+            }
+        };
+
+        function openGallery(type) {
+            const modal = document.getElementById('galleryModal');
+            const modalTitle = document.getElementById('modalTitle');
+            const modalBody = document.getElementById('modalBody');
+            
+            const data = galleries[type];
+            modalTitle.innerText = data.title;
+            
+            modalBody.innerHTML = '';
+            data.images.forEach(imgUrl => {
+                const box = document.createElement('div');
+                box.className = 'modal-square-box';
+                
+                const img = document.createElement('img');
+                img.src = imgUrl;
+                img.alt = data.title;
+                
+                box.onclick = function() {
+                    openSingleViewer(imgUrl);
+                };
+                
+                box.appendChild(img);
+                modalBody.appendChild(box);
+            });
+            
+            modal.style.display = 'flex';
+        }
+
+        function closeGallery() {
+            document.getElementById('galleryModal').style.display = 'none';
+        }
+
+        function openSingleViewer(url) {
+            const viewer = document.getElementById('singleViewer');
+            const viewerImg = document.getElementById('singleViewerImg');
+            viewerImg.src = url;
+            viewer.style.display = 'flex';
+        }
+
+        function closeSingleViewer() {
+            document.getElementById('singleViewer').style.display = 'none';
+        }
+
+        function sendBooking(e) {
+            e.preventDefault();
+            const month = document.getElementById('bookMonth').value;
+            const date = document.getElementById('bookDate').value;
+            const note = document.getElementById('bookNote').value;
+            
+            const message = `Hello Aditya Electro Care,\nMujhe booking karni hai:\n📅 Date: ${date} ${month}\n🛠️ Kaam: ${note}`;
+            const url = `https://wa.me/919110912085?text=${encodeURIComponent(message)}`;
+            window.open(url, '_blank');
+        }
+    </script>
+</body>
+</html>
+
